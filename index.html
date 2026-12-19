@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Leak Audit | Find Your Hidden Business Costs</title>
+<meta name="description" content="A free 2-minute business admin time and money leak calculator. Find the hidden cost of manual admin, errors and missed follow-ups.">
+<style>
+:root{--ink:#17231f;--muted:#68766f;--green:#176b50;--lime:#c9f36b;--cream:#f6f7f1;--line:#e3e9df;--white:#fff;--shadow:0 22px 70px rgba(22,52,39,.10)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--cream);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}button,input,select{font:inherit}.wrap{max-width:1120px;margin:auto;padding:0 26px}
+nav{height:82px;display:flex;align-items:center;justify-content:space-between}.brand{display:flex;align-items:center;gap:11px;font-weight:850;letter-spacing:-.5px}.logo{width:38px;height:38px;border-radius:12px;background:var(--green);color:white;display:grid;place-items:center;font-size:19px}.navtag{font-size:13px;color:var(--muted);font-weight:650}
+.hero{padding:70px 0 48px;display:grid;grid-template-columns:1.08fr .92fr;gap:55px;align-items:center}.eyebrow{display:inline-flex;align-items:center;gap:8px;padding:8px 12px;background:#e8f4db;border:1px solid #d8eac8;border-radius:30px;color:#315a32;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}.dot{width:7px;height:7px;background:#5b9e37;border-radius:50%}h1{font-size:clamp(42px,5.3vw,67px);line-height:1.03;letter-spacing:-.055em;margin:22px 0 18px;max-width:660px}h1 em{font-style:normal;color:var(--green)}.lead{font-size:17px;line-height:1.7;color:var(--muted);max-width:560px}.trust{display:flex;gap:22px;flex-wrap:wrap;margin-top:28px;color:#56645c;font-size:12px;font-weight:650}.trust span{display:flex;gap:7px;align-items:center}.check{color:var(--green);font-weight:900}
+.hero-card{background:#173f31;border-radius:28px;padding:28px;color:white;min-height:365px;position:relative;overflow:hidden;box-shadow:var(--shadow)}.hero-card:before{content:"";position:absolute;width:260px;height:260px;border-radius:50%;background:#b5e75b;opacity:.13;right:-90px;top:-110px}.cardtop{font-size:12px;color:#c7d9cf;letter-spacing:.1em;text-transform:uppercase;font-weight:750}.big-number{font-size:clamp(45px,5vw,61px);font-weight:850;letter-spacing:-.06em;margin:23px 0 4px}.card-sub{font-size:13px;color:#c6d6cd}.mini-bars{display:flex;align-items:end;gap:9px;height:105px;margin-top:34px}.bar{flex:1;border-radius:8px 8px 2px 2px;background:linear-gradient(180deg,#d4f77a,#82bb48);opacity:.95}.bar:nth-child(1){height:34%}.bar:nth-child(2){height:53%}.bar:nth-child(3){height:42%}.bar:nth-child(4){height:76%}.bar:nth-child(5){height:62%}.bar:nth-child(6){height:92%}.bar-labels{display:flex;justify-content:space-between;color:#b9cfc2;font-size:10px;margin-top:9px}.floating{position:absolute;right:25px;bottom:25px;background:#fff;color:#183e30;border-radius:13px;padding:12px 15px;font-size:12px;font-weight:800;box-shadow:0 8px 25px #102c2266}
+.section-head{text-align:center;margin:45px auto 25px}.section-head h2{font-size:clamp(27px,3vw,38px);letter-spacing:-.04em;margin:0 0 10px}.section-head p{color:var(--muted);margin:0}
+.calculator{max-width:880px;margin:0 auto 75px;background:white;border:1px solid var(--line);border-radius:25px;box-shadow:var(--shadow);overflow:hidden}.calc-head{padding:25px 30px;background:#fbfcf8;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:15px}.calc-head h3{margin:0;font-size:19px;letter-spacing:-.02em}.pill{font-size:11px;font-weight:800;color:#34623e;background:#edf6e7;padding:8px 11px;border-radius:30px}.calc-body{padding:30px}.step-title{font-size:14px;font-weight:850;margin:0 0 17px;display:flex;align-items:center;gap:10px}.step-no{display:grid;place-items:center;width:25px;height:25px;border-radius:8px;background:#eaf3e2;color:var(--green);font-size:12px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:17px}.field{margin-bottom:17px}.field label{display:block;font-size:12px;font-weight:750;color:#46564c;margin-bottom:8px}.input-wrap{position:relative}.prefix{position:absolute;left:13px;top:50%;transform:translateY(-50%);color:#7b887f;font-size:14px}.field input,.field select{width:100%;height:48px;border:1px solid #dfe6dd;border-radius:11px;background:#fff;padding:0 13px;color:var(--ink);outline:none;transition:.2s}.field input.money{padding-left:30px}.field input:focus,.field select:focus{border-color:#5c9b6d;box-shadow:0 0 0 3px #dff0df}.hint{font-size:11px;color:#89948c;margin-top:6px;line-height:1.4}.separator{height:1px;background:var(--line);margin:10px 0 25px}.actions{display:flex;align-items:center;gap:14px;margin-top:5px}.primary{border:0;border-radius:12px;background:var(--green);color:white;padding:15px 22px;font-weight:800;cursor:pointer;box-shadow:0 8px 18px #176b5030;transition:.2s}.primary:hover{transform:translateY(-2px);background:#10583f}.secondary{border:1px solid var(--line);border-radius:12px;background:white;color:#526157;padding:14px 18px;font-weight:750;cursor:pointer}.fine{font-size:11px;color:#89948c;line-height:1.5;margin:17px 0 0}
+.result{display:none;margin-top:25px;padding:25px;border-radius:18px;background:#173f31;color:white}.result.show{display:block}.result-label{font-size:11px;text-transform:uppercase;letter-spacing:.1em;color:#c7d9cf;font-weight:800}.result-total{font-size:clamp(38px,5vw,54px);letter-spacing:-.05em;font-weight:850;margin:8px 0 2px}.result-note{font-size:12px;color:#c7d9cf}.result-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:23px}.result-cell{padding:13px;border-radius:12px;background:#ffffff12}.result-cell small{display:block;color:#c7d9cf;font-size:10px;margin-bottom:5px}.result-cell strong{font-size:17px}.result-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}.result .secondary{background:transparent;border-color:#ffffff55;color:white}.disclaimer{font-size:10px;color:#c7d9cf;line-height:1.5;margin-top:17px}
+.benefits{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:0 auto 80px}.benefit{padding:22px;border:1px solid var(--line);background:#fff;border-radius:17px}.benefit-icon{width:38px;height:38px;border-radius:12px;background:#edf5e7;color:var(--green);display:grid;place-items:center;font-weight:900;font-size:18px}.benefit h3{font-size:15px;margin:15px 0 7px}.benefit p{font-size:12px;line-height:1.6;color:var(--muted);margin:0}
+.cta{background:#e8f1df;border:1px solid #dce9d2;border-radius:22px;padding:34px;text-align:center;margin-bottom:65px}.cta h2{font-size:28px;letter-spacing:-.04em;margin:0 0 10px}.cta p{color:#5e6e60;font-size:14px;line-height:1.6;max-width:610px;margin:0 auto 20px}.cta a{display:inline-block;text-decoration:none;background:var(--green);color:white;padding:13px 20px;border-radius:11px;font-weight:800;font-size:13px}
+footer{border-top:1px solid var(--line);padding:22px 0 30px;color:#849087;font-size:11px}.foot{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
+@media(max-width:760px){.hero{grid-template-columns:1fr;padding:42px 0 30px;gap:28px}.hero-card{min-height:300px}.grid{grid-template-columns:1fr;gap:0}.calc-body{padding:22px}.calc-head{padding:20px;align-items:flex-start;flex-direction:column}.benefits{grid-template-columns:1fr}.result-grid{grid-template-columns:1fr 1fr}.trust{gap:12px}.cta{padding:27px 20px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav><div class="brand"><div class="logo">↗</div> Admin Leak Audit</div><div class="navtag">FREE 2-MINUTE BUSINESS CHECK</div></nav>
+<main>
+<section class="hero">
+<div>
+<div class="eyebrow"><span class="dot"></span> Free business efficiency calculator</div>
+<h1>Your admin is costing more than you think. <em>Find the leak.</em></h1>
+<p class="lead">Uncover the hidden monthly cost of repetitive admin, manual work, avoidable errors and missed follow-ups — then see where smarter systems could give you time back.</p>
+<div class="trust"><span><b class="check">✓</b> Takes about 2 minutes</span><span><b class="check">✓</b> No sign-up required</span><span><b class="check">✓</b> Instant estimate</span></div>
+</div>
+<div class="hero-card">
+<div class="cardtop">The cost of doing admin manually</div>
+<div class="big-number">Time → Money</div>
+<div class="card-sub">Small inefficiencies can quietly add up every month.</div>
+<div class="mini-bars"><i class="bar"></i><i class="bar"></i><i class="bar"></i><i class="bar"></i><i class="bar"></i><i class="bar"></i></div>
+<div class="bar-labels"><span>Manual tasks</span><span>Errors</span><span>Follow-ups</span></div>
+<div class="floating">Make hidden costs visible ↗</div>
+</div>
+</section>
+<div class="section-head"><h2>Calculate your business admin leaks</h2><p>Enter your best estimates. You can refine the numbers later.</p></div>
+<section class="calculator" id="calculator">
+<div class="calc-head"><h3>Business Admin Time & Money Leak Calculator</h3><span class="pill">YOUR PRIVATE ESTIMATE</span></div>
+<div class="calc-body">
+<form id="leakForm">
+<p class="step-title"><span class="step-no">1</span> Your time investment</p>
+<div class="grid">
+<div class="field"><label for="hours">Hours spent on admin each week</label><input id="hours" type="number" min="0" step=".5" value="10" required><div class="hint">Include scheduling, data entry, reporting and inbox work.</div></div>
+<div class="field"><label for="rate">Estimated value of one working hour</label><div class="input-wrap"><span class="prefix currency-prefix">$</span><input class="money" id="rate" type="number" min="0" step="1" value="40" required></div><div class="hint">Use your hourly rate or the cost of replacing your time.</div></div>
+</div>
+<div class="separator"></div>
+<p class="step-title"><span class="step-no">2</span> Other monthly admin-related costs</p>
+<div class="field" style="max-width:260px"><label for="currency">Choose your currency</label><select id="currency"><option value="$">USD — $</option><option value="£">GBP — £</option><option value="€">EUR — €</option><option value="₹">INR — ₹</option><option value="A$">AUD — A$</option><option value="C$">CAD — C$</option></select></div>
+<div class="grid">
+<div class="field"><label for="staff">Admin staff / outsourcing costs</label><div class="input-wrap"><span class="prefix currency-prefix">$</span><input class="money" id="staff" type="number" min="0" step="1" value="300" required></div></div>
+<div class="field"><label for="errors">Errors, rework and corrections</label><div class="input-wrap"><span class="prefix currency-prefix">$</span><input class="money" id="errors" type="number" min="0" step="1" value="150" required></div></div>
+<div class="field"><label for="missed">Estimated value of missed enquiries / poor follow-ups</label><div class="input-wrap"><span class="prefix currency-prefix">$</span><input class="money" id="missed" type="number" min="0" step="1" value="200" required></div><div class="hint">Use a cautious estimate of possible lost business, not total sales.</div></div>
+</div>
+<div class="actions"><button class="primary" type="submit">Reveal my hidden admin costs&nbsp; ↗</button><button class="secondary" type="reset" id="reset">Reset</button></div>
+<p class="fine">Your entries are calculated in this browser and are not sent to a server. Estimates are directional, not audited financial figures.</p>
+</form>
+<div class="result" id="result" aria-live="polite">
+<div class="result-label">Your estimated monthly admin cost</div><div class="result-total" id="monthlyTotal">$0</div><div class="result-note">That could represent an annual cost of <strong id="annualTotal">$0</strong>.</div>
+<div class="result-grid"><div class="result-cell"><small>Monthly admin hours</small><strong id="hoursOut">0</strong></div><div class="result-cell"><small>Value of time</small><strong id="timeOut">$0</strong></div><div class="result-cell"><small>Other estimated costs</small><strong id="otherOut">$0</strong></div></div>
+<div class="result-actions"><button class="primary" type="button" id="copy">Copy my results</button><button class="secondary" type="button" onclick="window.print()">Save / print report</button></div>
+<p class="disclaimer">This estimate combines the value of time, admin expenses, rework and possible missed revenue. These categories may overlap. It is not a guaranteed saving or a formal financial assessment.</p>
+</div>
+</div>
+</section>
+<div class="section-head"><h2>What could a better system help you change?</h2><p>Turn recurring admin friction into a clearer, more manageable workflow.</p></div>
+<section class="benefits">
+<div class="benefit"><div class="benefit-icon">◷</div><h3>Win back valuable hours</h3><p>Reduce repetitive scheduling, data entry, reminders and routine reporting.</p></div>
+<div class="benefit"><div class="benefit-icon">↗</div><h3>Keep enquiries moving</h3><p>Build consistent follow-up processes so fewer opportunities are forgotten.</p></div>
+<div class="benefit"><div class="benefit-icon">▦</div><h3>See the bigger picture</h3><p>Bring key tasks, customer information and performance indicators into one dashboard.</p></div>
+</section>
+<section class="cta"><h2>Ready to stop doing everything manually?</h2><p>A simple workflow review can help identify which repetitive tasks may be suitable for automation and where a centralised dashboard could improve visibility.</p><a href="#calculator">Calculate my admin costs ↗</a></section>
+</main>
+<footer><div class="foot"><span>© 2026 Admin Leak Audit · Business efficiency starts with visibility.</span><span>Estimates are illustrative and do not constitute financial advice.</span></div></footer>
+</div>
+<script>
+const form=document.getElementById('leakForm'),result=document.getElementById('result'),currency=document.getElementById('currency');
+function sym(){return currency.value}
+function fmt(v){return sym()+Number(v).toLocaleString(undefined,{maximumFractionDigits:0})}
+function updateSymbols(){document.querySelectorAll('.currency-prefix').forEach(x=>x.textContent=sym())}
+currency.addEventListener('change',updateSymbols);
+form.addEventListener('submit',e=>{e.preventDefault();const hours=Math.max(0,Number(document.getElementById('hours').value)||0);const rate=Math.max(0,Number(document.getElementById('rate').value)||0);const staff=Math.max(0,Number(document.getElementById('staff').value)||0);const errors=Math.max(0,Number(document.getElementById('errors').value)||0);const missed=Math.max(0,Number(document.getElementById('missed').value)||0);const monthlyHours=hours*52/12;const time=monthlyHours*rate;const other=staff+errors+missed;const total=time+other;document.getElementById('monthlyTotal').textContent=fmt(total);document.getElementById('annualTotal').textContent=fmt(total*12);document.getElementById('hoursOut').textContent=monthlyHours.toFixed(1)+' hrs';document.getElementById('timeOut').textContent=fmt(time);document.getElementById('otherOut').textContent=fmt(other);result.classList.add('show');result.scrollIntoView({behavior:'smooth',block:'nearest'});});
+document.getElementById('reset').addEventListener('click',()=>{setTimeout(()=>{result.classList.remove('show');updateSymbols()},0)});
+document.getElementById('copy').addEventListener('click',async()=>{const text=`BUSINESS ADMIN TIME & MONEY LEAK ESTIMATE\nMonthly estimated cost: ${document.getElementById('monthlyTotal').textContent}\nAnnual estimated cost: ${document.getElementById('annualTotal').textContent}\nMonthly admin hours: ${document.getElementById('hoursOut').textContent}\nValue of time: ${document.getElementById('timeOut').textContent}\nOther estimated costs: ${document.getElementById('otherOut').textContent}\nNote: Indicative estimate, not a guaranteed saving.`;const b=document.getElementById('copy');try{await navigator.clipboard.writeText(text);b.textContent='Copied ✓'}catch(e){b.textContent='Select and copy the results'}setTimeout(()=>b.textContent='Copy my results',2200)});
+</script>
+</body>
+</html>
